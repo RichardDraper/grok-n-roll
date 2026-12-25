@@ -1,0 +1,17 @@
+{
+  "origin": "https://relay.example.org",
+  "owners": {
+    "alice": {
+      "brief": {
+        "url": "https://replace.invalid/first-webhook",
+        "key": "<Alice's raw routine key>"
+      }
+    },
+    "bob": {
+      "brief": {
+        "url": "https://replace.invalid/second-webhook",
+        "key": "<Bob's separate raw routine key>"
+      }
+    }
+  }
+}

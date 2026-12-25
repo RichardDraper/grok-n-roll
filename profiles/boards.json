@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "boards": [
+    {
+      "id": "esp32-devkitc-v4",
+      "name": "ESP32-DevKitC V4 (WROOM-32E)",
+      "fqbn": "esp32:esp32:esp32",
+      "pins": {"button": 27, "led": 25, "sensor": 34, "sda": 21, "scl": 22, "buzzer": 26, "servo": 33},
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html"
+    },
+    {
+      "id": "esp32-s3-devkitc-1",
+      "name": "ESP32-S3-DevKitC-1",
+      "fqbn": "esp32:esp32:esp32s3",
+      "pins": {"button": 4, "led": 5, "sensor": 6, "sda": 8, "scl": 9, "buzzer": 7, "servo": 10},
+      "source": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-dev-kits-en-master-esp32s3.pdf#page=10"
+    }
+  ]
+}

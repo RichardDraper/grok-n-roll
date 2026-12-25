@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="workbench" content="__LOCAL_SESSION__">
+<title>Grok ’n’ Roll • ESP32 workbench</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap line">
+<div class="brand"><svg viewBox="0 0 56 45" aria-hidden="true"><path d="M2 42L19 2H31L14 42ZM19 42L36 2H48L31 42ZM36 42L49 12H54V29L48 42Z"/></svg>Grok ’n’ Roll</div>
+<div class="edition">ESP32 <span> / </span> 0.2 <strong>ALPHA</strong></div>
+</div></header>
+<nav class="wrap" aria-label="Workbench">
+<button data-page="sim" aria-pressed="true"><b>01</b>Simulator</button>
+<button data-page="install" aria-pressed="false"><b>02</b>Installer</button>
+<button data-page="usb" aria-pressed="false"><b>03</b>USB console</button>
+</nav>
+<main class="wrap">
+<section id="sim">
+<div class="heading"><div><h1>Test a routine</h1><p>Choose a message and press the orange button. Everything here is simulated.</p></div>
+<span class="pill"><i></i>Local demo</span></div>
+<div class="grid">
+<div class="box machine">
+<div class="line face"><span>DESK UNIT &nbsp; / &nbsp; 01</span><div id="vents" class="vents"></div>
+<div id="lamp" hidden>
+<svg viewBox="0 0 40 48" aria-hidden="true"><path class="bulb" d="M14 31c0-5-8-7-8-16a14 14 0 0 1 28 0c0 9-8 11-8 16Z"/><path d="M14 35h12m-12 5h12m-9 5h6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+<span id="watt">Off</span></div></div>
+<div class="glass" role="status" aria-live="polite">
+<div class="line"><b id="simState">READY</b><span id="simRoute">TWO WAY</span></div>
+<div id="screen">Press to send<span class="cursor"></span></div>
+<div id="caption">The reply will appear here.</div>
+</div>
+<div class="console">
+<div class="panel"><div class="lights"><span><i id="sent"></i>Send</span><span><i id="wait"></i>Wait</span><span><i id="reply"></i>Reply</span></div>
+<div class="bars"></div><span id="indicator">System idle</span></div>
+<button id="fire" aria-label="Send simulated message"><span>Push</span></button>
+</div>
+</div>
+<div class="box controls">
+<div class="line"><h2>Message</h2><button id="reset" class="link">Reset</button></div>
+<div class="chips" aria-label="Sample questions">
+<button data-prompt="0" aria-pressed="true">Wind check</button>
+<button data-prompt="1" aria-pressed="false">Desk button</button>
+<button data-prompt="2" aria-pressed="false">Plant sensor</button>
+<button data-prompt="3" aria-pressed="false">Wi-Fi bulb</button>
+</div>
+<div id="bulbControls" hidden>
+<label>Simulated lamp scene<select id="scene"><option value="warm">Sunset · amber at 40%</option>
+<option value="cool">Reading · cool white at 90%</option><option value="off">Switch off</option></select></label>
+<p class="hint">Only this on-screen lamp changes. No smart-home connection is made.</p></div>
+<label for="question" class="sr">Message to simulate</label>
+<textarea id="question" rows="2" maxlength="1024" autocomplete="off" spellcheck="false">Is there enough wind to go foiling?</textarea>
+<div class="pair">
+<label>Route<select id="route"><option value="TwoWay">TwoWay</option><option value="Direct">Direct</option><option value="Offline">Offline</option></select></label>
+<label>Outcome<select id="scenario"><option value="ok">Success</option><option value="fail">Network failure</option><option value="timeout">Late reply</option></select></label>
+</div>
+<p class="hint" id="aboutRoute"></p>
+<div class="trace"><div class="line"><h3>Activity</h3><button class="link" id="stopSim" disabled>Cancel wait</button><button class="link" id="resumeSim" hidden>Check again</button></div>
+<ol id="activity" aria-live="polite"></ol></div>
+</div>
+</div>
+<p class="note">Sample values are fictional. Custom messages use a local echo. No board, connection or account needed.</p>
+</section>
+<section id="install" hidden>
+<div class="heading"><div><h1>Install firmware</h1><p>Build from the source on this computer. Start with Offline to test the board.</p></div>
+<span class="pill">Local build</span></div>
+<div class="grid">
+<div class="box controls">
+<h2>Choose a target</h2>
+<label>Board<select id="board">
+<option value="esp32">ESP32 Dev Module</option><option value="esp32s3">ESP32-S3 Dev Module</option>
+<option value="esp32s3-cdc">ESP32-S3 with USB CDC on boot</option></select></label>
+<label>Example<select id="sketch">
+<option>Offline</option><option>Direct</option><option>TwoWay</option><option>DeskButton</option><option>StatusPanel</option><option>Workshop</option></select></label>
+<p id="description" class="hint"></p>
+<button class="primary" id="build">Build only</button>
+<div class="line"><label for="port">Serial port</label><button id="scan" class="link">Rescan</button></div>
+<select id="port" aria-label="Serial port"></select>
+<button class="secondary" id="upload" disabled>Review upload</button>
+<p class="hint">Uploading replaces the board’s firmware. Back up anything important, close serial monitors and verify your board model first.</p>
+</div>
+<div class="box controls dark"><h2>Before you start</h2>
+<ul class="steps"><li>Check the project source and install Arduino CLI with the Espressif ESP32 core. Reference version 3.3.13.</li>
+<li>For USB uploads, install pyserial in the same Python environment. Follow the root README and restart the installer.</li>
+<li>Connect a supported board with a data cable. Use the board maker’s USB settings. Only flash a board you own and trust.</li></ul>
+<div class="trace"><div class="line"><h3>Local tools</h3><button class="link" id="refresh">Check again</button></div>
+<p id="tools"></p><p role="status" id="installStatus">Checking tools…</p></div>
+<button class="light" id="openUsb">Open USB console →</button>
+</div></div>
+</section>
+<section id="usb" hidden>
+<div class="heading"><div><h1>USB console</h1><p>Use a trusted board and cable. The browser sends settings straight to the board.</p></div>
+<span id="connected" class="pill">Disconnected</span></div>
+<div class="grid">
+<div class="box controls">
+<h2>Connect a board</h2>
+<label>Installed example<select id="mode"><option>Offline</option><option>Direct</option><option>TwoWay</option><option>DeskButton</option><option>StatusPanel</option><option>Workshop</option></select></label>
+<p id="modeHint" class="hint"></p>
+<div id="config" hidden>
+<label>Startup<select id="startup"><option value="once">Use for this session</option>
+<option value="open">Use saved settings</option><option value="save">Save to encrypted storage</option></select></label>
+<p id="saveHint" class="hint" hidden>Only for boards already set up for secure boot, flash encryption in release mode and encrypted NVS. This tool never provisions keys.</p>
+<div id="fields">
+<label id="targetLabel" for="endpoint">Routine HTTPS URL</label>
+<input id="endpoint" type="password" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="https://…">
+<label id="keyLabel" for="token">Routine key</label>
+<input id="token" type="password" autocomplete="off" maxlength="512" placeholder="Without the Bearer prefix">
+<div class="pair"><label>Wi-Fi name<input id="ssid" autocomplete="off" spellcheck="false" maxlength="32"></label>
+<label>Wi-Fi password<input id="password" type="password" autocomplete="off" maxlength="64"></label></div>
+<label>Trusted public root CA (.pem)<input type="file" id="ca" accept=".pem,.crt"></label>
+<p class="hint">Choose the public root certificate for your HTTPS service. If unsure, use the Python 3.13+ helper in the README for automatic verification.</p>
+</div></div>
+<button id="connect" class="primary">Choose USB device</button>
+<p role="status" id="setupStatus" hidden></p>
+<p class="hint" id="browser">Close other serial tools. USB carries settings in clear text. Decline browser password saving. Unplug after use.</p>
+</div>
+<div class="box controls dark">
+<div class="line"><h2>Serial monitor</h2><button id="disconnect" class="link" disabled>Disconnect</button></div>
+<p id="usbStatus" role="status">Waiting for a USB device.</p>
+<pre id="log" aria-live="polite"></pre>
+<label for="line">One line, up to 1,024 bytes</label>
+<div class="line"><input id="line" disabled autocomplete="off" spellcheck="false" placeholder="Enter a message"><button id="send" class="primary" disabled>Send</button></div>
+<p class="hint" id="consoleHint"></p>
+<button id="clear" class="link">Clear monitor</button>
+</div>
+</div>
+</section>
+</main>
+<footer class="wrap line"><span>Independent community project</span><span>ESP32 &nbsp; / &nbsp; ESP32-S3</span></footer>
+<dialog id="confirmBox"><h2 id="dialogTitle"></h2><p id="detail"></p>
+<div class="line"><button id="decline">Cancel</button><button id="approve" class="primary">Confirm</button></div></dialog>
+</body>
+</html>

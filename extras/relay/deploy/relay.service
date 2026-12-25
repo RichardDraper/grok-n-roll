@@ -1,0 +1,35 @@
+[Unit]
+Description=ESP32 routine relay
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=device-relay
+Group=device-relay
+WorkingDirectory=/opt/device-relay
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/device-relay/.venv/bin/python /opt/device-relay/server.py --db /var/lib/device-relay/jobs.sqlite3 --config /etc/device-relay/relay.json
+Restart=on-failure
+RestartSec=5s
+TimeoutStopSec=25s
+StateDirectory=device-relay
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectHome=yes
+ProtectSystem=strict
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=256M
+TasksMax=64
+
+[Install]
+WantedBy=multi-user.target
